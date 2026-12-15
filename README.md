@@ -1,16 +1,27 @@
-# React + Vite
+# SetCall
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SetCall is a small, browser-based call sheet planner for film shoots. Create
+shoot-day details, add scenes and cast call times, then view, print, or share a
+read-only call sheet.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+Create a production build with `npm run build`, and check the code with
+`npm run lint`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Saving and sharing
 
-## Expanding the ESLint configuration
+Call sheets are saved in the current browser's local storage. There is no
+account or server-side database, so saved sheets are not synced between
+browsers or devices.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Sharing creates a self-contained URL with the call sheet data in its URL
+fragment. The recipient can open it without signing in or accessing the
+sender's browser storage. The link is a snapshot: changes made later require a
+new link. Anyone with the link can see the included shoot and cast details, so
+only share information that is appropriate for the recipients.

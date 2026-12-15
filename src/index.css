@@ -24,3 +24,12 @@ input,
 textarea {
   font: inherit;
 }
+
+button:not(:disabled),
+a[href] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
